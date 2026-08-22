@@ -1,0 +1,458 @@
+/* ---------------------------------------------
+   Tokens
+--------------------------------------------- */
+:root {
+  --linen: #F1EDE3;
+  --sand: #E7DFCF;
+  --bark: #000000;
+  --stone: #000000;
+  --moss: #5B6A4E;
+  --moss-dark: #47543D;
+  --clay: #B0602A;
+
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --max-width: 700px;
+  --edge: clamp(24px, 6vw, 64px);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--linen);
+  color: var(--bark);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  position: relative;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+::selection {
+  background: var(--moss);
+  color: var(--linen);
+}
+
+:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------
+   Contour background (signature element)
+--------------------------------------------- */
+.contour-field {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  min-height: 640px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.contour-field svg {
+  width: 100%;
+  height: 100%;
+}
+
+.contour {
+  fill: none;
+  stroke-width: 1.1;
+}
+
+.c1 { stroke: var(--moss); opacity: 0.28; }
+.c2 { stroke: var(--clay); opacity: 0.16; }
+.c3 { stroke: var(--stone); opacity: 0.22; }
+.c4 { stroke: var(--moss); opacity: 0.14; }
+
+/* ---------------------------------------------
+   Header
+--------------------------------------------- */
+.site-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--edge);
+  padding-bottom: 0;
+}
+
+.wordmark {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--stone);
+}
+
+.site-header nav {
+  display: flex;
+  gap: clamp(16px, 3vw, 32px);
+}
+
+.site-header nav a {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--bark);
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.site-header nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: var(--clay);
+  transition: width 0.25s ease;
+}
+
+.site-header nav a:hover::after,
+.site-header nav a:focus-visible::after {
+  width: 100%;
+}
+
+/* ---------------------------------------------
+   Hero
+--------------------------------------------- */
+.hero {
+  position: relative;
+  z-index: 2;
+  min-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--edge);
+  padding-top: clamp(60px, 12vh, 120px);
+  max-width: 900px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--moss-dark);
+  margin: 0 0 20px;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.6rem, 7vw, 5.2rem);
+  line-height: 1.05;
+  margin: 0 0 24px;
+  letter-spacing: -0.01em;
+}
+
+.hero h1 .ital {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--moss-dark);
+}
+
+.hero-sub {
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  color: var(--stone);
+  max-width: 46ch;
+  margin: 0 0 48px;
+}
+
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--stone);
+  width: fit-content;
+}
+
+.scroll-cue svg {
+  animation: nudge 2.2s ease-in-out infinite;
+}
+
+@keyframes nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* ---------------------------------------------
+   Section shell
+--------------------------------------------- */
+main {
+  position: relative;
+  z-index: 2;
+}
+
+section {
+  padding: 80px var(--edge);
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.section-label {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.label-mark {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--clay);
+}
+
+.label-text {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+
+.label-text::before {
+  content: "";
+}
+
+/* ---------------------------------------------
+   About
+--------------------------------------------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+}
+
+.about-text {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+  line-height: 1.5;
+  max-width: 640px;
+  color: var(--bark);
+  margin: 0;
+}
+
+.intro-text {
+  color: var(--moss-dark);
+  margin: 0;
+  font-weight: 600;
+}
+
+.about-image {
+  aspect-ratio: 4 / 5;
+  background: var(--sand);
+  border: 1px solid var(--stone);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  max-width: 250px;
+}
+
+.about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-image-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+
+@media (max-width: 720px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-image {
+    aspect-ratio: 16 / 10;
+    order: -1;
+    max-width: 320px;
+  }
+}
+
+/* ---------------------------------------------
+   Divider
+--------------------------------------------- */
+.divider {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 var(--edge);
+  color: var(--stone);
+  opacity: 0.5;
+}
+
+.divider svg {
+  width: 100%;
+  height: 24px;
+  display: block;
+}
+
+/* ---------------------------------------------
+   Focus
+--------------------------------------------- */
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 10px;
+  opacity: 1;
+}
+
+.focus-card {
+  background: var(--linen);
+  padding: 8px 0px;
+  transition: background 0.25s ease;
+}
+
+.focus-card h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  margin: 0 0 0px;
+  color: var(--stone);
+}
+
+.focus-card p {
+  margin: 0;
+  color: var(--stone);
+  font-size: 0.95rem;
+}
+
+ 
+.tag-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--moss);
+  color: var(--linen);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  padding: 5px 10px;
+  margin: 10px 0px;
+  border-radius: 999px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+ 
+.tag-link svg {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}
+ 
+.tag-link:hover,
+.tag-link:focus-visible {
+  background: var(--moss-dark);
+  transform: translateY(-1px);
+}
+
+/* ---------------------------------------------
+   Connect
+--------------------------------------------- */
+.connect-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--stone);
+}
+
+.connect-list li {
+  border-bottom: 1px solid var(--stone);
+}
+
+.connect-list a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 22px 4px;
+  transition: padding-left 0.25s ease, color 0.25s ease;
+}
+
+.connect-list a:hover,
+.connect-list a:focus-visible {
+  padding-left: 14px;
+  color: var(--clay);
+}
+
+.connect-name {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+}
+
+.connect-value {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--stone);
+}
+
+/* ---------------------------------------------
+   Footer
+--------------------------------------------- */
+.site-footer {
+  position: relative;
+  z-index: 2;
+  padding: 40px var(--edge) 56px;
+  text-align: center;
+}
+
+.site-footer p {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--stone);
+  margin: 0;
+}
+
+/* ---------------------------------------------
+   Responsive
+--------------------------------------------- */
+@media (max-width: 720px) {
+  .focus-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-header {
+    padding-bottom: 8px;
+  }
+
+  .connect-list a {
+    flex-direction: column;
+    gap: 4px;
+  }
+}

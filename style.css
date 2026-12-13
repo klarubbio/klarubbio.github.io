@@ -347,6 +347,11 @@ section {
 .publication-thumbnail {
   width: 230px;
   height: 160px;
+}
+
+.publication-thumbnail img{
+  max-width: 230px;
+  max-height: 160px;
   object-fit: cover;
 }
 

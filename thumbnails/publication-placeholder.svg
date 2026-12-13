@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+  <title id="title">Publication image placeholder</title>
+  <rect width="120" height="120" rx="8" fill="#E7DFCF"/>
+  <circle cx="60" cy="45" r="16" fill="#B0602A" opacity=".75"/>
+  <path d="M30 88c8-18 20-27 30-27s22 9 30 27" fill="#5B6A4E" opacity=".75"/>
+</svg>

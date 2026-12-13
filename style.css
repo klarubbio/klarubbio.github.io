@@ -41,7 +41,7 @@ body {
 }
 
 a {
-  color: inherit;
+  color: var(--clay);
   text-decoration: none;
 }
 
@@ -213,7 +213,7 @@ main {
 }
 
 section {
-  padding: 80px var(--edge);
+  padding: 24px var(--edge);
   max-width: 1040px;
   margin: 0 auto;
 }
@@ -338,6 +338,20 @@ section {
   background: var(--linen);
   padding: 8px 0px;
   transition: background 0.25s ease;
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.publication-thumbnail {
+  width: 230px;
+  height: 160px;
+  object-fit: cover;
+}
+
+.publication-details {
+  min-width: 0;
 }
 
 .focus-card h3 {
